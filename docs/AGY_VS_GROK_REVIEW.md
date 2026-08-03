@@ -8,7 +8,7 @@ Both trees implement the **same SPECs** (`diff` reports identical `SPEC.md` file
 
 | Agent | Path |
 |-------|------|
-| Agy (Antigravity) | `gemini-agy/` (this folder) |
+| Agy (Antigravity) | `../gemini-agy/` |
 | Grok | `../grok/` |
 
 ---
