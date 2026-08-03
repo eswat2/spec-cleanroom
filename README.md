@@ -20,6 +20,10 @@ Two agents each implemented both apps from the identical spec, with no access to
 
 Each app directory is self-contained (own `package.json`, `SPEC.md`, `tests/`, `public/`).
 
+### Source specs
+
+The `SPEC.md` files here are copies of the specs published in [eswat2/proto-specs](https://github.com/eswat2/proto-specs) ([live site](https://eswat2.github.io/proto-specs/)) — [`poker/SPEC.md`](https://github.com/eswat2/proto-specs/blob/main/poker/SPEC.md) and [`retro/SPEC.md`](https://github.com/eswat2/proto-specs/blob/main/retro/SPEC.md). That repo is the canonical source: it explains the goal of publishing specs instead of code, and has a ready-to-use cleanroom-build prompt for anyone who wants to reproduce this experiment with a different harness or model. This repo (`spec-cleanroom`) is one such reproduction, comparing Antigravity/Gemini and Grok Build/xAI; proto-specs' own README documents a separate Claude Sonnet 5 and Grok 4.5 run.
+
 ## Running an app
 
 ```bash
