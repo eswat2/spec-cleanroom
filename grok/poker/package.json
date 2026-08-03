@@ -1,0 +1,21 @@
+{
+  "name": "planning-poker",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Free, no-signup planning poker estimation tool",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test --test-concurrency=1 tests/*.test.js",
+    "test:lifecycle": "node --test tests/lifecycle.test.js",
+    "test:concurrency": "node --test tests/concurrency.test.js",
+    "test:streaming": "node --test tests/streaming.test.js",
+    "test:rate-limit": "node --test tests/rate-limit.test.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "redis": "^4.7.0"
+  }
+}

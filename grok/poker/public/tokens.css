@@ -1,0 +1,22 @@
+/* Shared design tokens — single source for landing + room views (§8.8) */
+:root {
+  --bg: #0b0d12;
+  --surface: #141820;
+  --surface-raised: #1a1f2a;
+  --border: #2a3140;
+  --text: #e8ecf4;
+  --text-dim: #8b93a7;
+  --accent: #6c5ce7;
+  --accent-hover: #7f71f0;
+  --accent-soft: rgba(108, 92, 231, 0.18);
+  --accent-glow: rgba(108, 92, 231, 0.35);
+  --secondary: #00cec9;
+  --secondary-soft: rgba(0, 206, 201, 0.15);
+  --danger: #ff6b6b;
+  --danger-soft: rgba(255, 107, 107, 0.12);
+  --radius: 14px;
+  --radius-sm: 10px;
+  --font-body: "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-mono: "SF Mono", "Cascadia Code", "Fira Code", ui-monospace, monospace;
+  --shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
+}

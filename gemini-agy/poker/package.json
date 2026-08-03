@@ -1,0 +1,13 @@
+{
+  "name": "poker",
+  "version": "1.0.0",
+  "description": "Planning Poker Agile Estimation Tool",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test --test-concurrency=1 tests/01_creation_and_lifecycle.test.js tests/02_non_numeric_and_stats.test.js tests/03_voting_edge_cases.test.js tests/04_nonexistent_and_expired.test.js tests/05_concurrency_25.test.js tests/06_streaming.test.js tests/07_rate_limiting.test.js"
+  },
+  "dependencies": {
+    "ioredis": "^5.6.1"
+  }
+}

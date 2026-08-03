@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Planning Poker</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <!-- Landing view (§8.2) -->
+    <div id="view-landing" class="landing" hidden>
+      <header class="landing__hero">
+        <h1>Planning Poker</h1>
+        <p>Estimate together. No signup. Share a link and go.</p>
+      </header>
+      <div class="landing__forms">
+        <form id="form-create" class="panel" autocomplete="on">
+          <h2>Create a room</h2>
+          <div class="field">
+            <label for="create-name">Your name</label>
+            <input id="create-name" name="name" type="text" maxlength="40" autocomplete="nickname" />
+            <div id="create-error" class="field-error" role="alert"></div>
+          </div>
+          <button type="submit" class="btn btn--primary">Create room</button>
+        </form>
+
+        <form id="form-join" class="panel" autocomplete="on">
+          <h2>Join a room</h2>
+          <div class="field">
+            <label for="join-name">Your name</label>
+            <input id="join-name" name="name" type="text" maxlength="40" autocomplete="nickname" />
+            <div id="join-name-error" class="field-error" role="alert"></div>
+          </div>
+          <div class="field">
+            <label for="join-code">Room code</label>
+            <input id="join-code" name="code" type="text" autocomplete="off" spellcheck="false" />
+            <div id="join-code-error" class="field-error" role="alert"></div>
+          </div>
+          <div id="join-error" class="field-error" role="alert"></div>
+          <button type="submit" class="btn btn--primary">Join room</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Room view (§8.3) — one component owns most of the UI -->
+    <div id="view-room" class="room" hidden>
+      <header class="room__header">
+        <span id="room-code" class="room__code"></span>
+        <button type="button" id="copy-link" class="btn btn--ghost">Copy invite link</button>
+      </header>
+
+      <div class="room__topic">
+        <input
+          id="topic-input"
+          type="text"
+          maxlength="200"
+          placeholder="What are we estimating?"
+          autocomplete="off"
+        />
+      </div>
+
+      <div class="room__body">
+        <section>
+          <h3 class="section-title">Participants</h3>
+          <ul id="participants" class="participants"></ul>
+          <div id="stats" class="stats hidden" hidden></div>
+          <div class="actions">
+            <button type="button" id="btn-reveal" class="btn btn--primary">Reveal votes</button>
+            <button type="button" id="btn-new-round" class="btn btn--secondary">New round</button>
+          </div>
+        </section>
+
+        <section>
+          <h3 class="section-title">Your vote</h3>
+          <div id="deck" class="deck"></div>
+        </section>
+      </div>
+
+      <!-- Join gate: must use [hidden]/hidden which force display:none (§8.3) -->
+      <div id="join-overlay" class="overlay hidden" hidden>
+        <div class="overlay__panel">
+          <h2>Join this room</h2>
+          <p>Enter your name to vote and participate.</p>
+          <form id="form-join-gate">
+            <div class="field">
+              <label for="gate-name">Your name</label>
+              <input id="gate-name" type="text" maxlength="40" autocomplete="nickname" />
+              <div id="gate-error" class="field-error" role="alert"></div>
+            </div>
+            <button type="submit" class="btn btn--primary">Join</button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <!-- Fatal: room missing / stream never connected (§8.3) -->
+    <div id="view-fatal" class="fatal hidden" hidden>
+      <h1>Room not found</h1>
+      <p>This room doesn’t exist or has expired. Rooms disappear after 4 hours of inactivity.</p>
+      <a class="btn btn--primary" href="/">Back to home</a>
+    </div>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

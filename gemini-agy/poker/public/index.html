@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Free, no-signup planning poker estimation tool for agile teams with real-time sync.">
+  <title>Planning Poker — Agile Estimation Tool</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div class="container">
+    <header class="app-header">
+      <a href="/" class="logo-area" id="home-link">
+        <div class="logo-icon">♠</div>
+        <div class="logo-text">Planning Poker</div>
+      </a>
+    </header>
+
+    <!-- LANDING VIEW -->
+    <main id="landing-view" class="hidden">
+      <section class="landing-hero">
+        <h1>Estimate Stories Together</h1>
+        <p>Simple, real-time planning poker for agile teams. No signups, no setup, completely free.</p>
+      </section>
+
+      <div class="forms-grid">
+        <!-- Create Room Form -->
+        <div class="card-panel">
+          <h2>Create a Room</h2>
+          <p class="subtext">Start a new estimation session and invite your team.</p>
+          <form id="create-room-form" novalidate>
+            <div class="form-group">
+              <label for="create-name-input">Your Display Name</label>
+              <input type="text" id="create-name-input" class="form-input" placeholder="e.g. Alice" maxlength="40">
+              <div id="create-name-error" class="error-text hidden"></div>
+            </div>
+            <button type="submit" id="create-room-btn" class="btn btn-primary">Create Room</button>
+            <div id="create-general-error" class="error-text hidden"></div>
+          </form>
+        </div>
+
+        <!-- Join Room Form -->
+        <div class="card-panel">
+          <h2>Join a Room</h2>
+          <p class="subtext">Enter a room code to join an existing session.</p>
+          <form id="join-room-form" novalidate>
+            <div class="form-group">
+              <label for="join-name-input">Your Display Name</label>
+              <input type="text" id="join-name-input" class="form-input" placeholder="e.g. Bob" maxlength="40">
+              <div id="join-name-error" class="error-text hidden"></div>
+            </div>
+            <div class="form-group">
+              <label for="join-code-input">Room Code</label>
+              <input type="text" id="join-code-input" class="form-input" placeholder="e.g. brave-otter-482">
+              <div id="join-code-error" class="error-text hidden"></div>
+            </div>
+            <button type="submit" id="join-room-btn" class="btn btn-secondary">Join Room</button>
+            <div id="join-general-error" class="error-text hidden"></div>
+          </form>
+        </div>
+      </div>
+    </main>
+
+    <!-- ROOM VIEW -->
+    <main id="room-view" class="hidden">
+      <div class="room-header">
+        <div class="room-badge">
+          <span>Room:</span>
+          <span id="room-id-display">...</span>
+        </div>
+        <button id="copy-link-btn" class="btn btn-secondary copy-btn">Copy Invite Link</button>
+      </div>
+
+      <div class="topic-section">
+        <input type="text" id="topic-input" class="topic-input" placeholder="What are we estimating?" maxlength="200">
+      </div>
+
+      <div class="controls-stats-bar">
+        <div class="room-actions">
+          <button id="reveal-btn" class="btn btn-primary">Reveal Votes</button>
+          <button id="new-round-btn" class="btn btn-secondary">New Round</button>
+        </div>
+
+        <div id="stats-container" class="stats-badge hidden">
+          <span class="stats-label">Average</span>
+          <span id="stats-average-value" class="stats-value">0.0</span>
+        </div>
+      </div>
+
+      <div class="deck-section">
+        <h3>Choose your vote</h3>
+        <div id="card-deck" class="deck-grid">
+          <!-- Rendered dynamically -->
+        </div>
+      </div>
+
+      <div class="participants-section">
+        <h3>Participants</h3>
+        <div id="participant-list" class="participants-grid">
+          <!-- Rendered dynamically -->
+        </div>
+      </div>
+    </main>
+
+    <!-- FATAL ERROR VIEW -->
+    <main id="fatal-error-view" class="hidden">
+      <div class="card-panel fatal-error-card">
+        <h2>Room Not Found</h2>
+        <p id="fatal-error-text">This room does not exist or has expired after inactivity.</p>
+        <a href="/" class="btn btn-primary">Return to Home</a>
+      </div>
+    </main>
+  </div>
+
+  <!-- JOIN GATE OVERLAY MODAL -->
+  <div id="join-modal" class="modal-overlay hidden">
+    <div class="modal-content">
+      <h2>Join Estimation Room</h2>
+      <p>Enter your display name to participate in this session.</p>
+      <form id="modal-join-form" novalidate>
+        <div class="form-group">
+          <label for="modal-name-input">Your Display Name</label>
+          <input type="text" id="modal-name-input" class="form-input" placeholder="e.g. Charlie" maxlength="40">
+          <div id="modal-name-error" class="error-text hidden"></div>
+        </div>
+        <button type="submit" id="modal-join-btn" class="btn btn-primary">Join Session</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

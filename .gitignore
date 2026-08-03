@@ -1,0 +1,26 @@
+# Dependencies
+node_modules/
+
+# Redis local data/dumps
+dump.rdb
+.redis/
+.redis-data/
+
+# Env files
+.env
+.env.*
+!.env.example
+
+# OS
+.DS_Store
+
+# Logs
+*.log
+npm-debug.log*
+
+# Editor
+.vscode/
+.idea/
+
+# Test coverage
+coverage/

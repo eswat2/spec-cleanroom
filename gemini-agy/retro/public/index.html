@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Team Retro Board</title>
+  <meta name="description" content="Free, no-signup team retrospective board tool with real-time sync.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="app-background"></div>
+
+  <!-- Landing View -->
+  <div id="landingView" class="view hidden">
+    <div class="landing-container">
+      <div class="brand">
+        <div class="brand-badge">⚡ Real-time Retrospectives</div>
+        <h1 class="brand-title">Team Retro Board</h1>
+        <p class="brand-subtitle">No signup required. Create a shareable board in seconds.</p>
+      </div>
+
+      <div class="forms-grid">
+        <!-- Create Form -->
+        <div class="card-panel">
+          <h2>Create a Board</h2>
+          <p class="panel-desc">Start a fresh retrospective session for your team.</p>
+          <form id="createForm" novalidate>
+            <div class="form-group">
+              <label for="createName">Your Name</label>
+              <input type="text" id="createName" placeholder="e.g. Alex" autocomplete="name">
+              <div id="createNameError" class="error-msg hidden"></div>
+            </div>
+            <div id="createGeneralError" class="error-msg alert-error hidden"></div>
+            <button type="submit" id="createBtn" class="btn btn-primary">Create Board</button>
+          </form>
+        </div>
+
+        <!-- Join Form -->
+        <div class="card-panel">
+          <h2>Join a Board</h2>
+          <p class="panel-desc">Enter an existing code to jump into a retro.</p>
+          <form id="joinForm" novalidate>
+            <div class="form-group">
+              <label for="joinName">Your Name</label>
+              <input type="text" id="joinName" placeholder="e.g. Alex" autocomplete="name">
+              <div id="joinNameError" class="error-msg hidden"></div>
+            </div>
+            <div class="form-group">
+              <label for="joinCode">Board Code</label>
+              <input type="text" id="joinCode" placeholder="e.g. brave-otter-482" autocomplete="off">
+              <div id="joinCodeError" class="error-msg hidden"></div>
+            </div>
+            <div id="joinGeneralError" class="error-msg alert-error hidden"></div>
+            <button type="submit" id="joinBtn" class="btn btn-secondary">Join Board</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Board View -->
+  <div id="boardView" class="view hidden">
+    <header class="board-header">
+      <div class="header-left">
+        <a href="/" class="logo-link">← Home</a>
+        <div class="board-code-badge">
+          <span class="code-label">Board:</span>
+          <span id="boardCodeDisplay" class="code-value">---</span>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button id="copyLinkBtn" class="btn btn-sm btn-secondary">Copy invite link</button>
+        <button id="revealBtn" class="btn btn-sm btn-accent">Reveal cards</button>
+      </div>
+    </header>
+
+    <div class="participants-container">
+      <span class="participants-title">Participants:</span>
+      <div id="participantStrip" class="participant-strip"></div>
+    </div>
+
+    <main class="columns-grid">
+      <!-- Column: Went well -->
+      <section class="column-panel col-went-well" data-column-id="went-well">
+        <div class="column-header">
+          <h3 class="column-title">Went well</h3>
+          <span class="card-count" id="count-went-well">0 cards</span>
+        </div>
+        <form class="add-card-form" data-column-id="went-well">
+          <input type="text" placeholder="Add something that went well..." class="add-card-input" required>
+          <button type="submit" class="btn btn-xs btn-col-went-well">Add</button>
+        </form>
+        <div class="card-list" id="cards-went-well"></div>
+      </section>
+
+      <!-- Column: To improve -->
+      <section class="column-panel col-to-improve" data-column-id="to-improve">
+        <div class="column-header">
+          <h3 class="column-title">To improve</h3>
+          <span class="card-count" id="count-to-improve">0 cards</span>
+        </div>
+        <form class="add-card-form" data-column-id="to-improve">
+          <input type="text" placeholder="Add an area for improvement..." class="add-card-input" required>
+          <button type="submit" class="btn btn-xs btn-col-to-improve">Add</button>
+        </form>
+        <div class="card-list" id="cards-to-improve"></div>
+      </section>
+
+      <!-- Column: Action items -->
+      <section class="column-panel col-action-items" data-column-id="action-items">
+        <div class="column-header">
+          <h3 class="column-title">Action items</h3>
+          <span class="card-count" id="count-action-items">0 cards</span>
+        </div>
+        <form class="add-card-form" data-column-id="action-items">
+          <input type="text" placeholder="Add an action item..." class="add-card-input" required>
+          <button type="submit" class="btn btn-xs btn-col-action-items">Add</button>
+        </form>
+        <div class="card-list" id="cards-action-items"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Join Overlay Gate Modal (§8.3) -->
+  <div id="joinModal" class="modal-overlay hidden">
+    <div class="modal-card">
+      <h2>Join this Board</h2>
+      <p class="modal-desc">Enter your name to participate in this retrospective.</p>
+      <form id="overlayJoinForm">
+        <div class="form-group">
+          <label for="overlayName">Your Name</label>
+          <input type="text" id="overlayName" placeholder="e.g. Alex" required autocomplete="name">
+          <div id="overlayNameError" class="error-msg hidden"></div>
+        </div>
+        <div id="overlayGeneralError" class="error-msg alert-error hidden"></div>
+        <button type="submit" class="btn btn-primary full-width">Join Retro</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Fatal Error State (§8.3) -->
+  <div id="fatalErrorView" class="view hidden">
+    <div class="error-container">
+      <div class="error-icon">⚠️</div>
+      <h2>Board Not Found</h2>
+      <p>This board does not exist or has expired after 4 hours of inactivity.</p>
+      <a href="/" class="btn btn-primary">Return to Home</a>
+    </div>
+  </div>
+
+  <script src="/app.js" type="module"></script>
+</body>
+</html>
