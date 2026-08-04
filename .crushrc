@@ -1,0 +1,42 @@
+# ~/.config/crush/crushrc
+# or .crushrc in the project root
+
+# -------------------------------------------------
+# Ollama Cloud models
+# -------------------------------------------------
+provider add ollama \
+  --type ollama \
+  --base-url "http://localhost:11434/v1" \
+  --name "Ollama"
+
+model add ollama/kimi-k2.6:cloud \
+  --name "Kimi K2.6 (Cloud)" \
+  --context-window 262144
+
+model add ollama/qwen3.5:cloud \
+  --name "Qwen 3.5 (Cloud)" \
+  --context-window 262144
+
+model add ollama/deepseek-v4-flash:cloud \
+  --name "DeepSeek V4 Flash (Cloud)" \
+  --context-window 1048576
+
+model add ollama/glm-5.2:cloud \
+  --name "GLM-5.2 (Cloud)" \
+  --context-window 976000
+
+# -------------------------------------------------
+# Permissions
+# -------------------------------------------------
+
+# === CONSERVATIVE (safer for lived-in repos) ===
+# permissions allow view ls grep glob
+# # permissions allow edit write
+# # permissions deny bash
+
+# === CLEANROOM YOLO (recommended for SPEC-only folders) ===
+permissions allow view ls grep glob edit write multiedit bash
+# permissions deny download               # optional guardrail
+
+# Tip: force full yolo at runtime with:
+#   crush --yolo
